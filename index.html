@@ -3,54 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ЛР №4 — JavaScript</title>
+  <title>ЛР №4 — JavaScript (Варіант 5)</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="container">
     <header class="page-header">
       <h1>Лабораторна робота №4 — Основи JavaScript</h1>
-      <p class="subtitle">Результати завдань №1–8 виводяться у вкладці <strong>Console</strong> (F12). Нижче — інтерактивне Завдання №9.</p>
+      <p class="subtitle">Студент групи ІА-44 • Дорошенко Назар • Варіант 5</p>
     </header>
 
-    <!-- ЗАВДАННЯ 9 (Варіант 5): Слайд-шоу -->
-    <section class="slideshow-section" aria-label="Слайд-шоу">
-      <h2>Завдання №9 (Варіант 5): Слайд-шоу</h2>
+    <!-- Навігація між сторінками лабораторних робіт -->
+    <nav class="lab-tabs" aria-label="Перехід між лабораторними роботами">
+      <a href="index.html" class="lab-tab-btn active">Лабораторна робота №4</a>
+      <a href="lab_5.html" class="lab-tab-btn">Лабораторна робота №5</a>
+    </nav>
 
-      <div class="controls-panel">
-        <div class="control-group">
-          <label for="slide-width">Ширина (px):</label>
-          <input type="number" id="slide-width" value="640" min="250" max="1100" step="10">
-        </div>
-
-        <div class="control-group">
-          <label for="slide-height">Висота (px):</label>
-          <input type="number" id="slide-height" value="380" min="180" max="700" step="10">
-        </div>
-
-        <div class="control-group">
-          <label for="slide-interval">Інтервал (сек):</label>
-          <input type="number" id="slide-interval" value="2" min="0.5" max="30" step="0.5">
-        </div>
-
-        <div class="control-group checkbox-group">
-          <input type="checkbox" id="slide-loop" checked>
-          <label for="slide-loop">Циклічний перегляд</label>
-        </div>
+    <!-- Кнопки запуску завдань ЛР №4 -->
+    <section class="tasks-panel">
+      <h2>Завдання ЛР №4 (натисніть кнопку для запуску)</h2>
+      <div class="buttons-grid">
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task1)">Завдання №1 (prompt / alert)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task2)">Завдання №2 (switch-case)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task3)">Завдання №3 (Admin / User)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task4)">Завдання №4 (makeTransaction)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task5)">Завдання №5 (checkForSpam)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task6)">Завдання №6 (filterArray)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task7)">Завдання №7 (Вар. 5: Масив)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task8)">Завдання №8 (2D масив)</button>
+        <button type="button" class="task-btn" onclick="activateTask(this, runLab4Task9)">Завдання №9 (Вар. 5: Слайд-шоу)</button>
       </div>
+    </section>
 
-      <div class="slideshow-viewer" id="slideshow-viewer">
-        <img id="slide-image" src="" alt="Слайд">
-        <div class="slide-caption" id="slide-caption"></div>
+    <!-- Вікно виводу результатів -->
+    <section class="output-section">
+      <div class="output-header">
+        <span id="active-task-title">Оберіть завдання вище, щоб запустити його виконання</span>
+        <button type="button" class="clear-btn" onclick="clearConsoleScreen()">Очистити вивід</button>
       </div>
+      <pre id="console-output" class="console-box">Очікування запуску завдання...</pre>
 
-      <div class="playback-controls">
-        <button type="button" id="btn-prev">← Назад</button>
-        <button type="button" id="btn-toggle" class="primary">Пауза</button>
-        <button type="button" id="btn-next">Вперед →</button>
+      <!-- Інтерактивний блок для Завдання №9 (Слайд-шоу) -->
+      <div id="slideshow-section" class="slideshow-section hidden" aria-label="Слайд-шоу">
+        <h3>Завдання №9 (Варіант 5): Слайд-шоу</h3>
+
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="slide-width">Ширина (px):</label>
+            <input type="number" id="slide-width" value="640" min="250" max="1000" step="10">
+          </div>
+
+          <div class="control-group">
+            <label for="slide-height">Висота (px):</label>
+            <input type="number" id="slide-height" value="360" min="180" max="650" step="10">
+          </div>
+
+          <div class="control-group">
+            <label for="slide-interval">Інтервал (сек):</label>
+            <input type="number" id="slide-interval" value="2" min="0.5" max="30" step="0.5">
+          </div>
+
+          <div class="control-group checkbox-group">
+            <input type="checkbox" id="slide-loop" checked>
+            <label for="slide-loop">Циклічний перегляд</label>
+          </div>
+        </div>
+
+        <div class="slideshow-viewer" id="slideshow-viewer">
+          <img id="slide-image" src="" alt="Слайд">
+          <div class="slide-caption" id="slide-caption"></div>
+        </div>
+
+        <div class="playback-controls">
+          <button type="button" id="btn-prev">← Назад</button>
+          <button type="button" id="btn-toggle" class="primary">Пауза</button>
+          <button type="button" id="btn-next">Вперед →</button>
+        </div>
+
+        <p class="slide-status" id="slide-status"></p>
       </div>
-
-      <p class="slide-status" id="slide-status"></p>
     </section>
   </main>
 

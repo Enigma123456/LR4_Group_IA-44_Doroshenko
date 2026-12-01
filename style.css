@@ -6,26 +6,30 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f6f9;
+  background-color: #f1f5f9;
   color: #1e293b;
   line-height: 1.5;
   padding: 24px 16px;
 }
 
 .container {
-  max-width: 1140px;
+  max-width: 1100px;
   margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .page-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .page-header h1 {
-  font-size: 1.85rem;
+  font-size: 1.8rem;
   color: #0f172a;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .subtitle {
@@ -33,19 +37,183 @@ body {
   font-size: 0.95rem;
 }
 
-.slideshow-section {
+/* Вкладки переходу між index.html та lab_5.html */
+.lab-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.lab-tab-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 22px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #334155;
+  transition: all 0.2s ease;
+}
+
+.lab-tab-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.lab-tab-btn.active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Панель кнопок завдань */
+.tasks-panel {
   background: #ffffff;
   border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  margin-bottom: 20px;
+}
+
+.tasks-panel h2 {
+  font-size: 1.12rem;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.task-btn {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-btn:hover {
+  background-color: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.task-btn.active {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Блок консольного виводу */
+.output-section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+#active-task-title {
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #0f172a;
+}
+
+.clear-btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #e2e8f0;
+}
+
+.console-box {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.92rem;
+  padding: 16px;
+  border-radius: 8px;
+  min-height: 150px;
+  max-height: 440px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Інтерактивний блок для ЛР №5 (1.7) */
+.interactive-box {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.interactive-box h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  padding: 9px 18px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.callback-text {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+/* Слайд-шоу (ЛР №4, Завдання №9) */
+.slideshow-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.slideshow-section h2 {
-  font-size: 1.3rem;
-  margin-bottom: 18px;
+.slideshow-section h3 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
   color: #0f172a;
 }
 
@@ -54,8 +222,8 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-  margin-bottom: 20px;
-  padding: 14px 18px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
@@ -66,27 +234,20 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .control-group input[type="number"] {
-  width: 84px;
-  padding: 6px 8px;
+  width: 80px;
+  padding: 5px 8px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
-  font-size: 0.92rem;
-}
-
-.checkbox-group input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
 }
 
 .slideshow-viewer {
   position: relative;
   width: 640px;
-  height: 380px;
+  height: 360px;
   max-width: 100%;
   border-radius: 10px;
   overflow: hidden;
@@ -117,24 +278,22 @@ body {
 .playback-controls {
   display: flex;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .playback-controls button {
-  padding: 9px 18px;
+  padding: 8px 16px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   background-color: #ffffff;
   color: #1e293b;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .playback-controls button:hover {
   background-color: #f1f5f9;
-  border-color: #94a3b8;
 }
 
 .playback-controls button.primary {
@@ -143,12 +302,8 @@ body {
   color: #ffffff;
 }
 
-.playback-controls button.primary:hover {
-  background-color: #1d4ed8;
-}
-
 .slide-status {
-  margin-top: 12px;
-  font-size: 0.9rem;
+  margin-top: 10px;
+  font-size: 0.88rem;
   color: #475569;
 }
